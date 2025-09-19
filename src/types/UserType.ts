@@ -2,5 +2,5 @@ export interface User {
   id: number;
   name: string;
   email: string;
-  number: number;
+  number: string; // ✅ string, not number
 }

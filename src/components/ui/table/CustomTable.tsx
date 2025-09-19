@@ -35,9 +35,9 @@ const CustomTable = <T,>({
         <table className="min-w-full border border-gray-200 rounded-lg overflow-hidden text-nowrap">
           <thead className="bg-gray-100">
             <tr>
-              {columns.map((col) => (
+              {columns.map((col,key) => (
                 <th
-                  key={col.key}
+                  key={key}
                   className="text-left px-3 sm:px-5 py-3 text-gray-700 font-semibold text-sm sm:text-base"
                 >
                   {col.label}
@@ -51,12 +51,14 @@ const CustomTable = <T,>({
                 key={index}
                 className={index % 2 === 0 ? "bg-white" : "bg-gray-50"}
               >
-                {columns.map((col) => (
+                {columns.map((col, items) => (
                   <td
-                    key={col.key}
+                    key={items}
                     className="px-3 sm:px-5 py-2 text-xs sm:text-sm text-gray-600"
                   >
-                    {row[col.key]}
+                    {col.render
+                      ? col.render(row)
+                      : (row[col.key] as React.ReactNode)}
                   </td>
                 ))}
               </tr>

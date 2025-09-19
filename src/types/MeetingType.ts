@@ -9,3 +9,13 @@ export interface MeetingStatCardProps {
     Icon?: React.ComponentType;
     gradient?: string;
 }
+
+export interface Meeting {
+  id: number;
+  topic: string;
+  category: string;
+  users: number;
+  When: string;
+  timeZone: string;
+  duration: string;
+}
