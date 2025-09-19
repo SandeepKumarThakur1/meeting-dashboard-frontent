@@ -7,6 +7,7 @@ type HeaderProps = {
     pageTitle: string;
     breadcrumbs?: { label: string; href?: string }[];
     action?: { label: string; href: string; icon?: React.ReactNode };
+    onMenuClick?: () => void;
 };
 
 const Header = ({ pageTitle, breadcrumbs = [], action }: HeaderProps) => {
@@ -31,9 +32,16 @@ const Header = ({ pageTitle, breadcrumbs = [], action }: HeaderProps) => {
                             }
                         >
                             {crumb.href ? (
-                                <Link className="md:text-[16px] text-[12px] text-nowrap" href={crumb.href}>{crumb.label}</Link>
+                                <Link
+                                    className="md:text-[16px] text-[12px] text-nowrap"
+                                    href={crumb.href}
+                                >
+                                    {crumb.label}
+                                </Link>
                             ) : (
-                                <span className="md:text-[16px] text-[12px] text-nowrap">{crumb.label}</span>
+                                <span className="md:text-[16px] text-[12px] text-nowrap">
+                                    {crumb.label}
+                                </span>
                             )}
                         </li>
                     ))}
